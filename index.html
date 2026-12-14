@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelas Cendolpreneur — Belajar Bikin Es Cendol Enak, Kenyal & Cuan</title>
+  <meta name="description" content="Pelajari resep rahasia es cendol anti-gagal, juruh gula merah wangi, dan krimer pengganti santan yang awet. 160+ alumni sudah join & cuan!" />
+
+  <!-- Tempatkan kode Meta Pixel / TikTok Pixel / GA4 Anda di bawah baris ini -->
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0B0F19',
+              slate: '#131A2A',
+              card: '#182136',
+              border: '#24304A',
+              accent: '#FA6F05',
+              accentHover: '#E05E00',
+              gold: '#F59E0B',
+              emerald: '#10B981',
+              wa: '#25D366',
+              waHover: '#1EBE5D'
+            }
+          },
+          boxShadow: {
+            'glow': '0 0 35px -5px rgba(250, 111, 5, 0.35)',
+            'wa-glow': '0 10px 25px -5px rgba(37, 211, 102, 0.45)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0F19;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    .hero-bg-layer {
+      background-image: url('https://lh3.googleusercontent.com/d/1ypVCX72LPuWFz7tAtGn_v3ZHk73TGyHg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .glass-nav {
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(250, 111, 5, 0.55);
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .wa-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #25D366;
+      z-index: -1;
+      animation: pulse-ring 2s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+  <!-- 1. STICKY HEADER / NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-brand-border/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 group">
+        <img 
+          src="https://lh3.googleusercontent.com/d/1w6kRyfjJkwQ_ySQ9k39r6d0Xt6Jcb045" 
+          alt="Logo Cendolpreneur" 
+          onerror="this.onerror=null;this.src='https://drive.google.com/uc?export=view&id=1w6kRyfjJkwQ_ySQ9k39r6d0Xt6Jcb045';"
+          class="h-10 sm:h-12 w-auto object-contain rounded-lg"
+        />
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white leading-none">
+            CENDOL<span class="text-brand-accent">PRENEUR</span>
+          </span>
+          <span class="text-[11px] text-slate-400 font-medium mt-0.5 hidden sm:inline">Kelas Bisnis & Resep Es Cendol</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#fasilitas" class="hover:text-white transition">Fasilitas</a>
+        <a href="#testimoni" class="hover:text-white transition">Testimoni</a>
+        <a href="#target" class="hover:text-white transition">Untuk Siapa?</a>
+        <a href="#promo" class="hover:text-brand-accent transition text-brand-gold font-semibold">Promo Rp 50rb</a>
+      </nav>
+
+      <a 
+        href="https://wa.me/6282226688893?text=Halo%20Admin%20Cendolpreneur,%20saya%20mau%20daftar%20Kelas%20Cendolpreneur"
+        onclick="handleExternalLink(event, this.href, 'Header_CTA')"
+        class="inline-flex items-center gap-2 bg-brand-wa hover:bg-brand-waHover text-slate-950 font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg transition transform active:scale-95 shrink-0"
+      >
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>Daftar Sekarang</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section id="top" class="relative min-h-[92vh] flex items-center pt-24 pb-16 sm:pt-32 sm:pb-24 overflow-hidden">
+    <div class="absolute inset-0 hero-bg-layer scale-105" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0B0F19]/92 via-[#0B0F19]/82 to-[#0B0F19]" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-black/35" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-accent/20 border border-brand-accent/50 backdrop-blur-md mb-6">
+        <span class="w-2 h-2 rounded-full bg-brand-accent animate-ping"></span>
+        <span class="text-xs sm:text-sm font-display font-bold text-amber-300 tracking-wide">
+          🔥 160+ Alumni Sudah Join & Cuan dari Jualan Es Cendol!
+        </span>
+      </div>
+
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] text-white leading-[1.18] tracking-tight max-w-4xl mx-auto drop-shadow">
+        Dari Pemula Bisa Bikin Es Cendol <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-brand-accent to-orange-400">Enak, Kenyal & Laris Manis</span> — Tanpa Takut Gagal!
+      </h1>
+
+      <p class="mt-5 sm:mt-6 text-base sm:text-lg lg:text-xl text-slate-200 leading-relaxed max-w-2xl mx-auto font-normal">
+        Pelajari resep rahasia es cendol anti-hancur, racikan juruh gula merah wangi, hingga <strong class="text-white font-semibold">krimer pengganti santan</strong> yang super gurih dan awet (tidak mudah basi). Cocok untuk pemula maupun tambahan menu usaha Anda.
+      </p>
+
+      <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a 
+          href="https://wa.me/6282226688893?text=Halo%20Admin%20Cendolpreneur,%20saya%20mau%20amankan%20kuota%20promo%20Kelas%20Cendolpreneur%20Rp%2050.000%20%2B%20Bonus%20Aplikasi%20Kalkulator%20HPP!"
+          onclick="handleExternalLink(event, this.href, 'Hero_Primary_CTA')"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-wa hover:bg-brand-waHover text-slate-950 font-display font-extrabold text-base sm:text-lg px-7 py-4 rounded-xl shadow-wa-glow transition transform hover:-translate-y-0.5 active:scale-95"
+        >
+          <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>Saya Mau Belajar Bikin Cendol Sekarang</span>
+        </a>
+
+        <a 
+          href="#promo" 
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/25 backdrop-blur-md font-display font-semibold text-sm sm:text-base px-6 py-4 rounded-xl transition"
+        >
+          <span>Lihat Detail Promo & Bonus</span>
+          <span>↓</span>
+        </a>
+      </div>
+
+      <div class="mt-6 inline-block bg-slate-900/85 border border-amber-500/40 backdrop-blur-md px-4 py-2.5 rounded-xl">
+        <p class="text-xs sm:text-sm text-slate-200">
+          🎁 <strong class="text-amber-300">Promo Terbatas:</strong> Hanya <strong class="text-white">Rp 50.000</strong> <span class="line-through text-slate-400">(Rp 250.000)</span> + <strong class="text-emerald-400">GRATIS Aplikasi Kalkulator HPP</strong> untuk 10 pendaftar pertama!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SECTION MASALAH / PAIN POINTS -->
+  <section class="py-16 sm:py-20 bg-brand-slate border-y border-brand-border/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-display font-bold uppercase tracking-widest text-brand-accent">Kendala Umum Pemula</span>
+        <h2 class="mt-2 font-display font-bold text-2xl sm:text-4xl text-white">
+          Apakah Anda Pernah Mengalami Hal Ini?
+        </h2>
+        <p class="mt-3 text-slate-400 text-sm sm:text-base">
+          Banyak orang ingin jualan minuman segar, tapi berhenti di tengah jalan karena masalah teknis di dapur.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-brand-card border border-brand-border p-6 rounded-2xl flex items-start gap-4 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 font-bold shrink-0">✕</div>
+          <div>
+            <h3 class="font-display font-bold text-white text-lg">Bingung Mulai dari Mana</h3>
+            <p class="mt-1.5 text-slate-300 text-sm leading-relaxed">Ingin punya penghasilan tambahan dari jualan minuman, tapi takut salah beli bahan dan rugi modal di awal.</p>
+          </div>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border p-6 rounded-2xl flex items-start gap-4 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 font-bold shrink-0">✕</div>
+          <div>
+            <h3 class="font-display font-bold text-white text-lg">Cendol Gampang Hancur & Lembek</h3>
+            <p class="mt-1.5 text-slate-300 text-sm leading-relaxed">Sudah coba resep gratisan di internet, tapi hasilnya benyek saat diaduk es atau baunya langu tidak sedap.</p>
+          </div>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border p-6 rounded-2xl flex items-start gap-4 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 font-bold shrink-0">✕</div>
+          <div>
+            <h3 class="font-display font-bold text-white text-lg">Pakai Santan Cepat Basi</h3>
+            <p class="mt-1.5 text-slate-300 text-sm leading-relaxed">Jualan pakai santan segar berisiko tinggi—kalau cuaca mendung dan stok tidak habis hari itu, santan basi dan terbuang.</p>
+          </div>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border p-6 rounded-2xl flex items-start gap-4 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 font-bold shrink-0">✕</div>
+          <div>
+            <h3 class="font-display font-bold text-white text-lg">Menu Usaha Gitu-Gitu Saja</h3>
+            <p class="mt-1.5 text-slate-300 text-sm leading-relaxed">Sudah punya warung makan atau kedai, tapi butuh menu minuman pendamping yang disukai semua umur dan marginnya tebal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SECTION SOLUSI & STATISTIK BUKTI SOSIAL -->
+  <section class="py-16 sm:py-20 bg-brand-dark">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="bg-gradient-to-br from-brand-card via-brand-slate to-brand-card border border-brand-border rounded-3xl p-7 sm:p-12 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-brand-accent/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-display font-bold uppercase tracking-wider">
+              Solusi Teruji Siap Jualan
+            </span>
+            <h2 class="mt-3 font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">
+              Tenang, Anda Tidak Perlu <span class="text-brand-accent">Trial & Error</span> Lagi!
+            </h2>
+            <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+              Di <strong class="text-white">Kelas Cendolpreneur</strong>, Anda tinggal mengikuti takaran gramasi dan langkah praktik yang sudah teruji di lapangan. Resep ini diracik khusus untuk kebutuhan jualan: rasanya segar, teksturnya kenyal pas di mulut, hemat biaya produksi, dan bahan-bahannya mudah didapat di pasar maupun toko bahan kue terdekat.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-brand-dark/90 border border-brand-accent/40 rounded-2xl p-6 sm:p-8 text-center shadow-glow">
+              <div class="font-display font-extrabold text-5xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-brand-accent">
+                160+
+              </div>
+              <div class="mt-2 font-display font-bold text-lg sm:text-xl text-white">
+                Peserta Sudah Join & Cuan
+              </div>
+              <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Mulai dari ibu rumah tangga, karyawan pencari penghasilan tambahan, hingga pemilik kedai di berbagai kota sudah mempraktikkan resep ini dan mulai menghasilkan omzet harian dari es cendol.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SECTION FASILITAS KELAS -->
+  <section id="fasilitas" class="py-16 sm:py-20 bg-brand-slate border-t border-brand-border/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-display font-bold uppercase tracking-widest text-brand-accent">Materi & Pendampingan Lengkap</span>
+        <h2 class="mt-2 font-display font-bold text-2xl sm:text-4xl text-white">
+          Semua Fasilitas Ini Langsung Anda Dapatkan
+        </h2>
+        <p class="mt-3 text-slate-400 text-sm sm:text-base">
+          Dirancang agar pemula yang belum pernah memasak cendol sekalipun bisa langsung praktik dari rumah.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-brand-card border border-brand-border p-6 rounded-2xl card-hover">
+          <div class="w-12 h-12 rounded-xl bg-brand-accent/15 border border-brand-accent/30 flex items-center justify-center text-2xl mb-4">
+            📘
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Modul Materi Panduan Resep</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Panduan lengkap dengan takaran gramasi yang jelas dan akurat untuk menghasilkan butiran cendol kenyal, hijau alami, dan tidak mudah hancur.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border p-6 rounded-2xl card-hover">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-2xl mb-4">
+            🍯
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Juruh Gula & Krimer Pengganti Santan</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Rahasia memasak juruh gula merah kental & wangi, plus formula krimer pengganti santan yang super gurih, hemat biaya, dan jauh lebih awet.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border p-6 rounded-2xl card-hover">
+          <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl mb-4">
+            🎥
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Video Tutorial Lengkap</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Rekaman video praktik langkah demi langkah dari persiapan alat hingga pencetakan cendol. Bisa ditonton ulang kapan saja lewat HP.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border p-6 rounded-2xl card-hover">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl mb-4">
+            💬
+          </div>
+          <h3 class="font-display font-bold text-lg text-white">Grup Bimbingan via WhatsApp</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Bergabung dalam komunitas alumni Cendolpreneur untuk bertukar pengalaman, info pemasok bahan baku, dan ide promosi jualan.
+          </p>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border p-6 rounded-2xl md:col-span-2 lg:col-span-2 card-hover flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-2xl mb-4">
+              🤝
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Bebas Konsultasi Sampai Menghasilkan Cuan</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Ada kendala saat mengaduk adonan di dapur, atau bingung menentukan ukuran cup dan harga jual di kota Anda? Tanyakan langsung kepada mentor—kami dampingi sampai produk Anda siap jual dan menghasilkan!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SECTION TESTIMONI PESERTA KELAS CENDOLPRENEUR -->
+  <section id="testimoni" class="py-16 sm:py-20 bg-brand-dark border-t border-brand-border/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-display font-bold uppercase tracking-wider">
+          ⭐ Bukti Nyata dari Dapur Alumni
+        </span>
+        <h2 class="mt-3 font-display font-bold text-2xl sm:text-4xl text-white">
+          Apa Kata Peserta Kelas Cendolpreneur?
+        </h2>
+        <p class="mt-3 text-slate-400 text-sm sm:text-base">
+          Bukan sekadar teori. Klik gambar di bawah untuk memperbesar dan melihat langsung bukti praktik para alumni.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden flex flex-col card-hover">
+          <div class="bg-slate-900 aspect-[4/5] w-full overflow-hidden relative group cursor-pointer" onclick="openModal('https://lh3.googleusercontent.com/d/1WfZIyY2SHzshw5vCghIfJbtAmq4J3F-d')">
+            <img 
+              src="https://lh3.googleusercontent.com/d/1WfZIyY2SHzshw5vCghIfJbtAmq4J3F-d" 
+              onerror="this.onerror=null;this.src='https://drive.google.com/uc?export=view&id=1WfZIyY2SHzshw5vCghIfJbtAmq4J3F-d';"
+              alt="Testimoni Peserta Cendolpreneur 1" 
+              loading="lazy"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+            />
+            <span class="absolute bottom-2 right-2 bg-black/75 text-white text-[11px] px-2.5 py-1 rounded-md backdrop-blur-sm">🔍 Perbesar</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <p class="text-sm text-slate-200 italic leading-relaxed">
+              "Percobaan pertama langsung jadi! Butiran cendolnya kenyal, hijau alami, dan nggak gampang hancur waktu dicampur es."
+            </p>
+            <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-semibold text-emerald-400">✓ Alumni Terverifikasi</span>
+              <span>★★★★★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden flex flex-col card-hover">
+          <div class="bg-slate-900 aspect-[4/5] w-full overflow-hidden relative group cursor-pointer" onclick="openModal('https://lh3.googleusercontent.com/d/1ow57KcB6kN-QdbYIEkA4uTqEFWniT1Rv')">
+            <img 
+              src="https://lh3.googleusercontent.com/d/1ow57KcB6kN-QdbYIEkA4uTqEFWniT1Rv" 
+              onerror="this.onerror=null;this.src='https://drive.google.com/uc?export=view&id=1ow57KcB6kN-QdbYIEkA4uTqEFWniT1Rv';"
+              alt="Testimoni Peserta Cendolpreneur 2" 
+              loading="lazy"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+            />
+            <span class="absolute bottom-2 right-2 bg-black/75 text-white text-[11px] px-2.5 py-1 rounded-md backdrop-blur-sm">🔍 Perbesar</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <p class="text-sm text-slate-200 italic leading-relaxed">
+              "Suka banget sama formula krimernya. Rasanya gurih pas, nggak bikin enek, dan jauh lebih awet buat stok jualan seharian."
+            </p>
+            <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-semibold text-emerald-400">✓ Alumni Terverifikasi</span>
+              <span>★★★★★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden flex flex-col card-hover">
+          <div class="bg-slate-900 aspect-[4/5] w-full overflow-hidden relative group cursor-pointer" onclick="openModal('https://lh3.googleusercontent.com/d/1GH-SACbdE6Z2cRR18Yn5h3NEGdQ_yBPW')">
+            <img 
+              src="https://lh3.googleusercontent.com/d/1GH-SACbdE6Z2cRR18Yn5h3NEGdQ_yBPW" 
+              onerror="this.onerror=null;this.src='https://drive.google.com/uc?export=view&id=1GH-SACbdE6Z2cRR18Yn5h3NEGdQ_yBPW';"
+              alt="Testimoni Peserta Cendolpreneur 3" 
+              loading="lazy"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+            />
+            <span class="absolute bottom-2 right-2 bg-black/75 text-white text-[11px] px-2.5 py-1 rounded-md backdrop-blur-sm">🔍 Perbesar</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <p class="text-sm text-slate-200 italic leading-relaxed">
+              "Awalnya cuma coba-coba bikin di rumah buat tambah penghasilan. Begitu coba di-posting di status WA, langsung banyak yang repeat order!"
+            </p>
+            <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-semibold text-emerald-400">✓ Alumni Terverifikasi</span>
+              <span>★★★★★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden flex flex-col card-hover">
+          <div class="bg-slate-900 aspect-[4/5] w-full overflow-hidden relative group cursor-pointer" onclick="openModal('https://lh3.googleusercontent.com/d/1UJLkor36IberRl_BkGFVTGBtC1SrYpHL')">
+            <img 
+              src="https://lh3.googleusercontent.com/d/1UJLkor36IberRl_BkGFVTGBtC1SrYpHL" 
+              onerror="this.onerror=null;this.src='https://drive.google.com/uc?export=view&id=1UJLkor36IberRl_BkGFVTGBtC1SrYpHL';"
+              alt="Testimoni Peserta Cendolpreneur 4" 
+              loading="lazy"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+            />
+            <span class="absolute bottom-2 right-2 bg-black/75 text-white text-[11px] px-2.5 py-1 rounded-md backdrop-blur-sm">🔍 Perbesar</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <p class="text-sm text-slate-200 italic leading-relaxed">
+              "Videonya jelas banget diikuti pemula. Waktu ada kendala takaran di dapur, tanya di grup langsung dibimbing sampai ketemu pasnya."
+            </p>
+            <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-semibold text-emerald-400">✓ Alumni Terverifikasi</span>
+              <span>★★★★★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-2xl overflow-hidden flex flex-col card-hover sm:col-span-2 lg:col-span-1">
+          <div class="bg-slate-900 aspect-[4/5] w-full overflow-hidden relative group cursor-pointer" onclick="openModal('https://lh3.googleusercontent.com/d/12a3btZSSXMVkjJXnZYlNWmEcTPnKx_r9')">
+            <img 
+              src="https://lh3.googleusercontent.com/d/12a3btZSSXMVkjJXnZYlNWmEcTPnKx_r9" 
+              onerror="this.onerror=null;this.src='https://drive.google.com/uc?export=view&id=12a3btZSSXMVkjJXnZYlNWmEcTPnKx_r9';"
+              alt="Testimoni Peserta Cendolpreneur 5" 
+              loading="lazy"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+            />
+            <span class="absolute bottom-2 right-2 bg-black/75 text-white text-[11px] px-2.5 py-1 rounded-md backdrop-blur-sm">🔍 Perbesar</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <p class="text-sm text-slate-200 italic leading-relaxed">
+              "Dimasukin jadi menu tambahan di warung ternyata peminatnya tinggi banget. Modal bahannya terjangkau, margin keuntungannya kerasa!"
+            </p>
+            <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center justify-between text-xs text-slate-400">
+              <span class="font-semibold text-emerald-400">✓ Alumni Terverifikasi</span>
+              <span>★★★★★</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 text-center">
+        <p class="text-slate-300 text-sm sm:text-base font-medium mb-4">
+          Sekarang giliran Anda menyusul <strong class="text-white">160+ alumni lainnya</strong>!
+        </p>
+        <a 
+          href="https://wa.me/6282226688893?text=Halo%20Admin%20Cendolpreneur,%20saya%20lihat%20testimoninya%20dan%20tertarik%20daftar%20Kelas%20Cendolpreneur"
+          onclick="handleExternalLink(event, this.href, 'Testimoni_CTA')"
+          class="inline-flex items-center gap-2 bg-brand-wa hover:bg-brand-waHover text-slate-950 font-display font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5"
+        >
+          <span>💬 Ikut Belajar & Mulai Cuan Sekarang</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SECTION TARGET PESERTA -->
+  <section id="target" class="py-16 sm:py-20 bg-brand-slate border-t border-brand-border/60">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <span class="text-xs font-display font-bold uppercase tracking-widest text-brand-accent">Target Peserta</span>
+        <h2 class="mt-2 font-display font-bold text-2xl sm:text-4xl text-white">
+          Kelas Ini Sangat Cocok Untuk Anda Jika:
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <div class="bg-brand-card border border-brand-border p-5 rounded-2xl flex items-center gap-4">
+          <span class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">✓</span>
+          <p class="text-slate-200 text-sm sm:text-base"><strong class="text-white">Pemula total</strong> yang sama sekali belum pernah membuat es cendol tapi ingin belajar dari nol.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border p-5 rounded-2xl flex items-center gap-4">
+          <span class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">✓</span>
+          <p class="text-slate-200 text-sm sm:text-base"><strong class="text-white">Ibu rumah tangga atau karyawan</strong> yang ingin menambah penghasilan dari rumah tanpa harus sewa ruko mahal.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border p-5 rounded-2xl flex items-center gap-4">
+          <span class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">✓</span>
+          <p class="text-slate-200 text-sm sm:text-base"><strong class="text-white">Pemilik warung makan, angkringan, atau kafe</strong> yang ingin menambah menu minuman segar dengan keuntungan tinggi.</p>
+        </div>
+        <div class="bg-brand-card border border-brand-border p-5 rounded-2xl flex items-center gap-4">
+          <span class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">✓</span>
+          <p class="text-slate-200 text-sm sm:text-base"><strong class="text-white">Pedagang minuman</strong> yang ingin beralih dari santan ke formula krimer gurih agar stok lebih awet dan tidak mudah basi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. SECTION PENAWARAN HARGA PROMO & BONUS -->
+  <section id="promo" class="py-16 sm:py-24 bg-brand-dark relative overflow-hidden border-t border-brand-border/60">
+    <div class="absolute inset-0 bg-gradient-to-b from-brand-accent/5 via-transparent to-transparent pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/20 border border-rose-500/50 text-rose-300 text-xs sm:text-sm font-display font-bold uppercase tracking-wide animate-pulse">
+          ⚡ PROMO TERBATAS — KHUSUS 10 PENDAFTAR PERTAMA!
+        </span>
+        <h2 class="mt-4 font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">
+          Mulai Bisnis Es Cendol Anda dengan Modal Ilmu yang Sangat Terjangkau
+        </h2>
+        <p class="mt-3 text-slate-300 text-sm sm:text-base">
+          Tidak perlu keluar biaya jutaan rupiah untuk kursus kuliner atau buang bahan karena salah takaran. Dapatkan paket lengkap + bonus alat hitung usaha hari ini.
+        </p>
+      </div>
+
+      <div class="bg-gradient-to-b from-[#1C263E] to-[#131A2A] border-2 border-brand-accent rounded-3xl p-6 sm:p-10 shadow-glow relative">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-6 border-b border-brand-border">
+          <div>
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-amber-300">Penawaran Spesial Hari Ini</span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white mt-0.5">
+              PAKET LENGKAP KELAS CENDOLPRENEUR
+            </h3>
+          </div>
+          <span class="bg-brand-accent text-white text-xs font-display font-bold px-3 py-1.5 rounded-lg">
+            HEMAT Rp 200.000
+          </span>
+        </div>
+
+        <div class="py-6 space-y-4 text-sm sm:text-base">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="text-emerald-400 font-bold mt-0.5">✅</span>
+              <div>
+                <p class="font-semibold text-white">Akses Penuh Kelas Online Resep Es Cendol</p>
+                <p class="text-xs sm:text-sm text-slate-400">Modul panduan lengkap (cendol, juruh gula, krimer pengganti santan) + Video Tutorial langkah demi langkah.</p>
+              </div>
+            </div>
+            <span class="text-slate-400 line-through text-xs sm:text-sm shrink-0">Rp 100.000</span>
+          </div>
+
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="text-emerald-400 font-bold mt-0.5">✅</span>
+              <div>
+                <p class="font-semibold text-white">Grup Bimbingan WA & Konsultasi Sampai Cuan</p>
+                <p class="text-xs sm:text-sm text-slate-400">Bebas tanya jawab langsung dengan mentor sampai produk Anda siap jual.</p>
+              </div>
+            </div>
+            <span class="text-emerald-400 font-semibold text-xs sm:text-sm shrink-0">Termasuk</span>
+          </div>
+
+          <div class="bg-brand-dark/70 border border-amber-500/40 rounded-2xl p-4 flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="text-xl shrink-0">🎁</span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <p class="font-display font-bold text-amber-300">BONUS: Aplikasi Kalkulator HPP Minuman</p>
+                  <span class="bg-emerald-500/20 text-emerald-300 text-[11px] font-bold px-2 py-0.5 rounded">GRATIS</span>
+                </div>
+                <p class="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Bantu hitung modal per cup secara otomatis, tentukan harga jual yang pas, dan pastikan margin keuntungan tidak bocor. <strong class="text-white">(Khusus 10 pendaftar pertama!)</strong>
+                </p>
+              </div>
+            </div>
+            <span class="text-slate-400 line-through text-xs sm:text-sm shrink-0">Rp 150.000</span>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-brand-border text-center">
+          <p class="text-xs sm:text-sm text-slate-400">
+            Total Nilai Paket: <span class="line-through text-rose-400 font-semibold">Rp 250.000</span>
+          </p>
+          <p class="mt-1 text-sm text-slate-300 font-medium">Investasi Promo Hari Ini Cukup:</p>
+          <div class="mt-1 font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight">
+            Rp 50.000
+          </div>
+          <p class="mt-2 text-xs text-amber-300 font-medium">
+            *Sekali bayar untuk akses selamanya. Berlaku hanya untuk 10 pendaftar pertama!
+          </p>
+
+          <div class="mt-7">
+            <a 
+              href="https://wa.me/6282226688893?text=Halo%20Admin%20Cendolpreneur,%20saya%20mau%20amankan%20kuota%20promo%20Kelas%20Cendolpreneur%20Rp%2050.000%20%2B%20Bonus%20Aplikasi%20Kalkulator%20HPP!"
+              onclick="handleExternalLink(event, this.href, 'Pricing_Main_CTA')"
+              class="w-full inline-flex items-center justify-center gap-3 bg-brand-wa hover:bg-brand-waHover text-slate-950 font-display font-extrabold text-base sm:text-xl px-6 py-4 sm:py-5 rounded-2xl shadow-wa-glow transition transform hover:-translate-y-0.5 active:scale-95"
+            >
+              <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              <span>Amankan Kuota Promo Rp 50.000 Sekarang</span>
+            </a>
+          </div>
+
+          <p class="mt-4 text-xs text-slate-400">
+            Fast response via WhatsApp (<strong class="text-slate-300">0822-2668-8893</strong>). Materi & bonus langsung dikirim setelah pendaftaran terkonfirmasi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FOOTER -->
+  <footer class="bg-[#070A11] border-t border-brand-border/80 py-10 pb-24 sm:pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <img 
+          src="https://lh3.googleusercontent.com/d/1w6kRyfjJkwQ_ySQ9k39r6d0Xt6Jcb045" 
+          alt="Logo Cendolpreneur" 
+          onerror="this.onerror=null;this.src='https://drive.google.com/uc?export=view&id=1w6kRyfjJkwQ_ySQ9k39r6d0Xt6Jcb045';"
+          class="h-9 w-auto object-contain rounded"
+        />
+        <div>
+          <p class="font-display font-bold text-white text-sm">Kelas Cendolpreneur</p>
+          <p class="text-xs text-slate-400">© 2026 Cendolpreneur. Hak Cipta Dilindungi.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a 
+          href="https://www.tiktok.com/@cendolpreneur" 
+          onclick="handleExternalLink(event, this.href, 'Footer_TikTok')"
+          class="inline-flex items-center gap-2 bg-brand-card hover:bg-slate-800 border border-brand-border px-4 py-2 rounded-full text-xs sm:text-sm text-slate-200 font-medium transition"
+        >
+          <svg class="w-4 h-4 fill-current text-white" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          <span>TikTok: <strong class="text-white">@Cendolpreneur</strong></span>
+        </a>
+
+        <a 
+          href="https://wa.me/6282226688893?text=Halo%20Admin%20Cendolpreneur,%20saya%20ingin%20bertanya%20tentang%20Kelas%20Cendolpreneur" 
+          onclick="handleExternalLink(event, this.href, 'Footer_WA')"
+          class="inline-flex items-center gap-2 bg-brand-card hover:bg-slate-800 border border-brand-border px-4 py-2 rounded-full text-xs sm:text-sm text-emerald-400 font-medium transition"
+        >
+          <span>WA Admin: 0822-2668-8893</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. FLOATING WHATSAPP BUTTON -->
+  <a 
+    href="https://wa.me/6282226688893?text=Halo%20Admin%20Cendolpreneur,%20saya%20mau%20tanya%20info%20pendaftaran%20Kelas%20Cendolpreneur"
+    onclick="handleExternalLink(event, this.href, 'Floating_WA_Button')"
+    aria-label="Chat WhatsApp Admin Cendolpreneur"
+    class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-brand-wa hover:bg-brand-waHover text-slate-950 font-display font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-wa-glow transition transform hover:scale-105 active:scale-95 wa-pulse"
+  >
+    <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    <span>Daftar / Tanya WA</span>
+  </a>
+
+  <!-- MODAL LIGHTBOX UNTUK MEMPERBESAR GAMBAR TESTIMONI -->
+  <div id="imageModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm items-center justify-center p-4" onclick="closeModal()">
+    <div class="relative max-w-lg w-full" onclick="event.stopPropagation()">
+      <button onclick="closeModal()" class="absolute -top-10 right-0 text-white hover:text-brand-accent font-display font-bold text-sm bg-white/10 px-3 py-1 rounded-lg">
+        ✕ Tutup
+      </button>
+      <img id="modalImg" src="" alt="Detail Testimoni" class="w-full max-h-[82vh] object-contain rounded-2xl border border-brand-border shadow-2xl" />
+    </div>
+  </div>
+
+  <!-- SCRIPT INTERAKTIVITAS & PENANGANAN LINK IN-APP BROWSER -->
+  <script>
+    function openModal(imgUrl) {
+      var modal = document.getElementById('imageModal');
+      var modalImg = document.getElementById('modalImg');
+      modalImg.src = imgUrl;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      var modal = document.getElementById('imageModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Menangani klik tombol WA / Eksternal agar tembus di TikTok, Instagram, & Facebook WebView
+    function handleExternalLink(event, targetUrl, buttonName) {
+      if (event) event.preventDefault();
+
+      // 1. Jika masih dijalankan di dalam GAS, tetap catat ke Google Sheets
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.logLeadClick(buttonName);
+      }
+
+      // 2. Jika terpasang Meta Pixel / GA4 / TikTok Pixel di Vercel
+      if (typeof fbq === 'function') {
+        fbq('track', 'Contact', { content_name: buttonName });
+      }
+      if (typeof gtag === 'function') {
+        gtag('event', 'click_whatsapp', { event_label: buttonName });
+      }
+      if (typeof ttq !== 'undefined' && typeof ttq.track === 'function') {
+        ttq.track('Contact', { content_name: buttonName });
+      }
+
+      // 3. Kirim sinyal ke parent wrapper (jika masih memakai iframe wrapper)
+      if (window.self !== window.top) {
+        try {
+          window.parent.postMessage({ action: 'OPEN_EXTERNAL', url: targetUrl, label: buttonName }, '*');
+        } catch (e) {}
+      }
+
+      // 4. Paksa navigasi langsung di jendela utama (tanpa target="_blank" yang diblokir TikTok)
+      setTimeout(function() {
+        try {
+          window.top.location.href = targetUrl;
+        } catch (err) {
+          window.location.href = targetUrl;
+        }
+      }, 120);
+    }
+  </script>
+</body>
+</html>
